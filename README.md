@@ -34,7 +34,7 @@ modern iOS apps do under their headers, tab bars, photos and players.
 
 ```yaml
 dependencies:
-  variable_blur: ^0.2.0
+  variable_blur: ^0.2.1
 ```
 
 **2. Wrap a widget**
@@ -362,6 +362,22 @@ uses little memory and CPU, even with many blurred items on screen.
 **Tested on an iPhone 7 Plus**, a 2016 phone: a full-screen list scrolling under
 a blurred header runs seamlessly at a steady 60 fps, just as smoothly as with no
 blur at all.
+
+**Why the small copy is cheap.** For strong blurs, the copy shrinks down to 1/4
+size (`BlurQuality.high`) or 1/8 size (`medium` and `low`). Shrinking already
+softens the image, and a blur radius of 40 pixels on screen is only 10 pixels on
+a 1/4 size copy. So the shaders can stay small even when the blur is strong. The
+blur runs in two shader passes, horizontal then vertical, and a third shader
+lays the result over the sharp child. No `BackdropFilter` is used.
+
+**What it costs in a scrolling list** depends on what you wrap:
+
+| What you wrap                      | While scrolling                                                                     |
+| ---------------------------------- | ----------------------------------------------------------------------------------- |
+| Each item, such as a card          | The finished blur is reused. It is redone only when that item's content changes.    |
+| The whole list, for a fixed header | The blur is redone every frame, but only on the small copy of the blurred edges.    |
+
+The iPhone 7 Plus result above is the second, more expensive case.
 
 Tips:
 

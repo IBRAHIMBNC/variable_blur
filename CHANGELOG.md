@@ -1,3 +1,11 @@
+## 0.2.1 - 2026-12-26
+
+### Documentation
+- README: explains why blurring a small copy is cheap, and what the blur costs in a scrolling list when you wrap each item versus the whole list.
+- No code changes.
+
+---
+
 ## 0.2.0 - 2026-11-28
 
 ### Changed

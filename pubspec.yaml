@@ -1,6 +1,6 @@
 name: variable_blur
 description: "Progressive (variable) blur for Flutter: fade any widget from sharp to blurred under headers, tab bars, photos, players, maps and video."
-version: 0.2.0
+version: 0.2.1
 homepage: https://github.com/ibrahimbnc/variable_blur
 repository: https://github.com/ibrahimbnc/variable_blur
 
